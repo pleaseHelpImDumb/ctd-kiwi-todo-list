@@ -3,6 +3,10 @@ const initialState = {
   isLoading: false,
   isSaving: false,
   errorMessage: "",
+
+  sortField: "createdTime",
+  sortDirection: "desc",
+  queryString: "",
 };
 
 const actions = {
@@ -16,6 +20,10 @@ const actions = {
   completeTodo: "completeTodo",
   revertTodo: "revertTodo",
   clearError: "clearError",
+
+  setSortField: "setSortField",
+  setSortDirection: "setSortDirection",
+  setQueryString: "setQueryString",
 };
 
 function reducer(state = initialState, action) {
@@ -115,6 +123,21 @@ function reducer(state = initialState, action) {
       return {
         ...state,
         errorMessage: "",
+      };
+    case actions.setSortField:
+      return {
+        ...state,
+        sortField: action.string,
+      };
+    case actions.setSortDirection:
+      return {
+        ...state,
+        sortDirection: action.string,
+      };
+    case actions.setQueryString:
+      return {
+        ...state,
+        queryString: action.string,
       };
   }
 }

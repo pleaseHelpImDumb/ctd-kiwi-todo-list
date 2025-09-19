@@ -16,6 +16,7 @@ const token = `Bearer ${import.meta.env.VITE_PAT}`;
 function App() {
   //Reducer
   const [todoState, dispatch] = useReducer(todosReducer, initialTodoState);
+
   //Main List - Not needed with reducer
   const [todoList, setTodoList] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -35,7 +36,11 @@ function App() {
       console.log(options);
       try {
         const resp = await fetch(
-          encodeUrl(sortField, sortDirection, queryString),
+          encodeUrl(
+            todoState.sortField,
+            todoState.sortDirection,
+            todoState.queryString
+          ),
           options
         );
         if (!resp.ok) {
@@ -54,17 +59,17 @@ function App() {
       }*/
     };
     fetchTodos();
-  }, [sortDirection, sortField, queryString]);
+  }, [todoState.sortDirection, todoState.sortField, todoState.queryString]);
 
   const encodeUrl = useCallback(() => {
     let searchQuery = "";
-    let sortQuery = `sort[0][field]=${sortField}&sort[0][direction]=${sortDirection}`;
+    let sortQuery = `sort[0][field]=${todoState.sortField}&sort[0][direction]=${todoState.sortDirection}`;
 
-    if (queryString) {
-      searchQuery = `&filterByFormula=SEARCH("${queryString}",+title)`;
+    if (todoState.queryString) {
+      searchQuery = `&filterByFormula=SEARCH("${todoState.queryString}",+title)`;
     }
     return encodeURI(`${url}?${sortQuery}${searchQuery}`);
-  }, [sortField, sortDirection, queryString]);
+  }, [todoState.sortField, todoState.sortDirection, todoState.queryString]);
 
   async function apiCall(method, bodyData) {
     const options = {
@@ -74,7 +79,11 @@ function App() {
     };
 
     const resp = await fetch(
-      encodeUrl(sortField, sortDirection, queryString),
+      encodeUrl(
+        todoState.sortField,
+        todoState.sortDirection,
+        todoState.queryString
+      ),
       options
     );
 
@@ -240,12 +249,18 @@ function App() {
       )}
       <hr />
       <TodosViewForm
-        sortDirection={sortDirection}
-        setSortDirection={setSortDirection}
-        sortField={sortField}
-        setSortField={setSortField}
-        queryString={queryString}
-        setQueryString={setQueryString}
+        sortDirection={todoState.sortDirection}
+        setSortDirection={(direction) =>
+          dispatch({ type: "setSortDirection", string: direction })
+        }
+        sortField={todoState.sortField}
+        setSortField={(field) =>
+          dispatch({ type: "setSortField", string: field })
+        }
+        queryString={todoState.queryString}
+        setQueryString={(query) =>
+          dispatch({ type: "setQueryString", string: query })
+        }
       />
     </div>
   );
