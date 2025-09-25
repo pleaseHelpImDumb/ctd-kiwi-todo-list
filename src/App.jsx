@@ -14,14 +14,15 @@ const url = `https://api.airtable.com/v0/${import.meta.env.VITE_BASE_ID}/${impor
 const token = `Bearer ${import.meta.env.VITE_PAT}`;
 
 function App() {
-  //Reducer
+  //Reducer for main list
   const [todoState, dispatch] = useReducer(todosReducer, initialTodoState);
-
   //Main List - Not needed with reducer
+  /*
   const [todoList, setTodoList] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [isSaving, setIsSaving] = useState(false);
+  */
 
   //Sorting and Filtering
   const [sortField, setSortField] = useState("createdTime");
@@ -250,16 +251,19 @@ function App() {
       <hr />
       <TodosViewForm
         sortDirection={todoState.sortDirection}
-        setSortDirection={(direction) =>
-          dispatch({ type: "setSortDirection", string: direction })
+        setSortDirection={(d) =>
+          dispatch({
+            type: todoActions.setSortDirection,
+            string: d,
+          })
         }
         sortField={todoState.sortField}
-        setSortField={(field) =>
-          dispatch({ type: "setSortField", string: field })
+        setSortField={(f) =>
+          dispatch({ type: todoActions.setSortField, string: f })
         }
         queryString={todoState.queryString}
-        setQueryString={(query) =>
-          dispatch({ type: "setQueryString", string: query })
+        setQueryString={(v) =>
+          dispatch({ type: todoActions.setQueryString, string: v })
         }
       />
     </div>
