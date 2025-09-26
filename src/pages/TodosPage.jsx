@@ -1,4 +1,15 @@
-function TodosPage({ todoState, addTodo, completeTodo, updateTodo }) {
+import TodoList from "../features/TodoList/TodoList.jsx";
+import TodoForm from "../features/TodoList/TodoForm.jsx";
+import TodosViewForm from "../features/TodoList/TodosViewForm.jsx";
+
+function TodosPage({
+  todoState,
+  addTodo,
+  completeTodo,
+  updateTodo,
+  dispatch,
+  todoActions,
+}) {
   return (
     <div>
       <TodoForm onAddTodo={addTodo} isSaving={todoState.isSaving} />
@@ -25,12 +36,21 @@ function TodosPage({ todoState, addTodo, completeTodo, updateTodo }) {
       )}
       <hr />
       <TodosViewForm
-        sortDirection={sortDirection}
-        setSortDirection={setSortDirection}
-        sortField={sortField}
-        setSortField={setSortField}
-        queryString={queryString}
-        setQueryString={setQueryString}
+        sortDirection={todoState.sortDirection}
+        setSortDirection={(d) =>
+          dispatch({
+            type: todoActions.setSortDirection,
+            string: d,
+          })
+        }
+        sortField={todoState.sortField}
+        setSortField={(f) =>
+          dispatch({ type: todoActions.setSortField, string: f })
+        }
+        queryString={todoState.queryString}
+        setQueryString={(v) =>
+          dispatch({ type: todoActions.setQueryString, string: v })
+        }
       />
     </div>
   );
