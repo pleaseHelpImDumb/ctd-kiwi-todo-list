@@ -1,0 +1,36 @@
+a{
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    padding: 5px;
+    margin: 0px;
+}
+
+.Header {
+  position: relative;
+  text-align: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #e0e0e0;
+  width: 100%;
+}
+
+.Header nav{
+  position: absolute;
+  top: 1rem;
+  right: 2rem;
+
+  /* Aligns NavLink items side-by-side */
+  display: flex;
+}
+
+.active {
+  background-color: #636363;
+  color: white;
+}
+
+.inactive {
+  color: #333;
+}
+
+.inactive:hover {
+  background-color: #e9ecef;
+}

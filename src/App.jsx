@@ -1,8 +1,10 @@
 import "./App.css";
-import TodoList from "./features/TodoList/TodoList.jsx";
-import TodoForm from "./features/TodoList/TodoForm.jsx";
-import TodosViewForm from "./features/TodoList/TodosViewForm.jsx";
+import TodosPage from "./pages/TodosPage.jsx";
+import Header from "./shared/Header.jsx";
+import AboutPage from "./pages/AboutPage.jsx";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
 import { useEffect, useState, useCallback, useReducer } from "react";
+import { useLocation, Routes, Route } from "react-router-dom";
 
 import {
   reducer as todosReducer,
@@ -14,20 +16,24 @@ const url = `https://api.airtable.com/v0/${import.meta.env.VITE_BASE_ID}/${impor
 const token = `Bearer ${import.meta.env.VITE_PAT}`;
 
 function App() {
-  //Reducer
+  //Reducer for main list
   const [todoState, dispatch] = useReducer(todosReducer, initialTodoState);
 
-  //Main List - Not needed with reducer
-  const [todoList, setTodoList] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
-  const [isSaving, setIsSaving] = useState(false);
+  const [title, setTitle] = useState("");
+  const location = useLocation();
 
-  //Sorting and Filtering
-  const [sortField, setSortField] = useState("createdTime");
-  const [sortDirection, setSortDirection] = useState("desc");
-  const [queryString, setQueryString] = useState("");
-
+  useEffect(() => {
+    switch (location.pathname) {
+      case "/":
+        setTitle("Todo List");
+        break;
+      case "/about":
+        setTitle("About");
+        break;
+      default:
+        setTitle("Not Found");
+    }
+  }, [location]);
   useEffect(() => {
     const fetchTodos = async () => {
       dispatch({ type: todoActions.fetchTodos });
@@ -218,50 +224,26 @@ function App() {
     });
     setTodoList(updatedTodos);*/
   };
-
   return (
     <div>
-      <div class="title-container">
-        <img src="/public/testIcon.png" width="100px" alt="Title Logo" />
-        <h1>Todo List</h1>
-      </div>
-      <TodoForm onAddTodo={addTodo} isSaving={todoState.isSaving} />
-      <TodoList
-        todoList={todoState.todoList}
-        isLoading={todoState.isLoading}
-        onCompleteTodo={completeTodo}
-        onUpdateTodo={updateTodo}
-      />
-      {todoState.errorMessage && (
-        <div id="error">
-          <hr />
-          <img
-            src="/src/assets/error-icon.png"
-            width="50px"
-            height="50px"
-            alt="Error"
-          />
-          <p>{todoState.errorMessage}</p>
-          <button onClick={() => dispatch({ type: todoActions.completeError })}>
-            Dismiss
-          </button>
-        </div>
-      )}
-      <hr />
-      <TodosViewForm
-        sortDirection={todoState.sortDirection}
-        setSortDirection={(direction) =>
-          dispatch({ type: "setSortDirection", string: direction })
-        }
-        sortField={todoState.sortField}
-        setSortField={(field) =>
-          dispatch({ type: "setSortField", string: field })
-        }
-        queryString={todoState.queryString}
-        setQueryString={(query) =>
-          dispatch({ type: "setQueryString", string: query })
-        }
-      />
+      <Header title={title} />
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <TodosPage
+              todoState={todoState}
+              addTodo={addTodo}
+              completeTodo={completeTodo}
+              updateTodo={updateTodo}
+              dispatch={dispatch}
+              todoActions={todoActions}
+            />
+          }
+        />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/*" element={<NotFoundPage />} />
+      </Routes>
     </div>
   );
 }

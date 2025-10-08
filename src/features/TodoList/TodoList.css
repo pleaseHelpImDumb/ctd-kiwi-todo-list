@@ -9,3 +9,10 @@ ul{
 #todoTitle{
     min-width: 300px;
 }
+
+.paginationControls button:disabled {
+  opacity: 0.5; 
+  cursor: not-allowed;
+  background-color: #cccccc;
+  color: #666666;
+}
