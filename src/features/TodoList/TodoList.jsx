@@ -32,13 +32,14 @@ function TodoList({ todoList, onCompleteTodo, onUpdateTodo, isLoading }) {
     }
   }
   const navigate = useNavigate();
-  if (totalPages > 0) {
-    useEffect(() => {
+
+  useEffect(() => {
+    if (totalPages > 0) {
       if (isNaN(currentPage) || currentPage < 1 || currentPage > totalPages) {
         navigate("/");
       }
-    }, [currentPage, totalPages, navigate]);
-  }
+    }
+  }, [currentPage, totalPages, navigate]);
 
   return (
     <>

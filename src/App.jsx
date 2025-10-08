@@ -226,7 +226,7 @@ function App() {
   };
   return (
     <div>
-      <Header title={title}></Header>
+      <Header title={title} />
       <Routes>
         <Route
           path="/"
